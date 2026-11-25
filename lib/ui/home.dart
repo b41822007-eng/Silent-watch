@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 
 class HomeScreen extends StatefulWidget {
   const HomeScreen({super.key});
-
   @override
   State<HomeScreen> createState() => _HomeScreenState();
 }
@@ -10,6 +9,7 @@ class HomeScreen extends StatefulWidget {
 class _HomeScreenState extends State<HomeScreen> {
   int _index = 0;
   bool _sosActive = false;
+  bool _notify = true;
 
   final List<String> _titles = ['Home', 'Alerts', 'Map', 'Settings'];
 
@@ -21,10 +21,7 @@ class _HomeScreenState extends State<HomeScreen> {
           Container(
             width: double.infinity,
             padding: EdgeInsets.all(20),
-            decoration: BoxDecoration(
-              color: Colors.grey[900],
-              borderRadius: BorderRadius.circular(16),
-            ),
+            decoration: BoxDecoration(color: Colors.grey[900], borderRadius: BorderRadius.circular(16)),
             child: Column(
               children: [
                 Icon(Icons.shield, size: 50, color: Colors.green),
@@ -38,18 +35,12 @@ class _HomeScreenState extends State<HomeScreen> {
           Text('Hali ya Hatari?', style: TextStyle(fontSize: 18)),
           SizedBox(height: 10),
           ElevatedButton(
-            style: ElevatedButton.styleFrom(
-              backgroundColor: _sosActive ? Colors.grey : Colors.red,
-              padding: EdgeInsets.symmetric(horizontal: 50, vertical: 18),
-              shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(30)),
-            ),
+            style: ElevatedButton.styleFrom(backgroundColor: _sosActive ? Colors.grey : Colors.red, padding: EdgeInsets.symmetric(horizontal: 50, vertical: 18), shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(30))),
             onPressed: () {
               setState(() => _sosActive = !_sosActive);
-              ScaffoldMessenger.of(context).showSnackBar(
-                SnackBar(content: Text(_sosActive ? 'SOS IMETUMWA! Tusaidie!' : 'SOS Imezimwa')),
-              );
+              ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(_sosActive ? 'SOS IMETUMWA! Tusaidie!' : 'SOS Imezimwa')));
             },
-            child: Text(_sosActive ? 'SOS IMETUMWA' : 'BON YEZA SOS', style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold, color: Colors.white)),
+            child: Text(_sosActive ? 'SOS IMETUMWA' : 'BONYEZA SOS', style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold, color: Colors.white)),
           ),
           SizedBox(height: 20),
           Text(_sosActive ? 'Msaada unakuja...' : 'Uko salama. Bonyeza SOS ukiwa hatarini.', style: TextStyle(color: Colors.grey)),
@@ -69,11 +60,39 @@ class _HomeScreenState extends State<HomeScreen> {
     );
   }
 
+  Widget _buildMap() {
+    return Center(
+      child: Column(
+        mainAxisAlignment: MainAxisAlignment.center,
+        children: [
+          Icon(Icons.map, size: 100, color: Colors.green),
+          SizedBox(height: 20),
+          Text('Ramani ya Mwanza', style: TextStyle(fontSize: 24, fontWeight: FontWeight.bold)),
+          SizedBox(height: 10),
+          Text('Nyakato • Pasiansi • Ilemela • Rock City', style: TextStyle(color: Colors.grey)),
+          SizedBox(height: 20),
+          Text('Ramani halisi itakuja hapa (Google Maps)', style: TextStyle(color: Colors.green)),
+        ],
+      ),
+    );
+  }
+
+  Widget _buildSettings() {
+    return ListView(
+      padding: EdgeInsets.all(16),
+      children: [
+        ListTile(leading: Icon(Icons.person), title: Text('Gallant - Mwanza'), subtitle: Text('Mtumiaji wa SilentWatch')),
+        SwitchListTile(title: Text('Pokea Taarifa (Notifications)'), value: _notify, onChanged: (v) => setState(() => _notify = v)),
+        ListTile(leading: Icon(Icons.info), title: Text('Kuhusu App'), subtitle: Text('SilentWatch v1.0 - Made by Gallant')),
+      ],
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(title: Text('SilentWatch - ${_titles[_index]}'), backgroundColor: Colors.black),
-      body: _index == 0 ? _buildHome() : _index == 1 ? _buildAlerts() : Center(child: Text('Uko kwenye ${_titles[_index]}', style: TextStyle(fontSize: 22))),
+      body: _index == 0 ? _buildHome() : _index == 1 ? _buildAlerts() : _index == 2 ? _buildMap() : _buildSettings(),
       bottomNavigationBar: BottomNavigationBar(
         currentIndex: _index,
         type: BottomNavigationBarType.fixed,
