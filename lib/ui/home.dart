@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'login.dart';
-
+import '../modules/bosi/bosi_brain.dart';
 class HomeScreen extends StatefulWidget {
   const HomeScreen({super.key});
   @override
@@ -54,6 +54,27 @@ class _HomeScreenState extends State<HomeScreen> {
     return ListView(
       padding: EdgeInsets.all(16),
       children: [
+        // KADI YA BOSI - Ripoti ya Akili
+Container(
+  width: double.infinity,
+  padding: EdgeInsets.all(16),
+  margin: EdgeInsets.only(bottom: 12),
+  decoration: BoxDecoration(
+    color: Colors.purple.shade50,
+    borderRadius: BorderRadius.circular(12),
+    border: Border.all(color: Colors.purple),
+  ),
+  child: Column(
+    crossAxisAlignment: CrossAxisAlignment.start,
+    children: [
+      Text('🤖 BOSI - RIPOTI YA LEO', style: TextStyle(fontWeight: FontWeight.bold, fontSize: 16)),
+      SizedBox(height: 8),
+      Text(BosiBrain.ripoti()),
+      SizedBox(height: 8),
+      Text('⚠️ Eneo hatari zaidi: ${BosiBrain.eneoHatariZaidi()}', style: TextStyle(fontWeight: FontWeight.bold, color: Colors.red)),
+    ],
+  ),
+),
         ListTile(leading: Icon(Icons.warning, color: Colors.orange), title: Text('Mwanza - Nyakato'), subtitle: Text('Wizi uliripotiwa - Dakika 5 zilizopita')),
         ListTile(leading: Icon(Icons.local_hospital, color: Colors.red), title: Text('Mwanza - Pasiansi'), subtitle: Text('Ajali - Msaada unahitajika')),
         ListTile(leading: Icon(Icons.check_circle, color: Colors.green), title: Text('Mwanza - Ilemela'), subtitle: Text('Eneo salama - Hakuna tatizo')),
