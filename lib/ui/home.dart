@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'login.dart';
 
 class HomeScreen extends StatefulWidget {
   const HomeScreen({super.key});
@@ -84,6 +85,14 @@ class _HomeScreenState extends State<HomeScreen> {
         ListTile(leading: Icon(Icons.person), title: Text('Gallant - Mwanza'), subtitle: Text('Mtumiaji wa SilentWatch')),
         SwitchListTile(title: Text('Pokea Taarifa (Notifications)'), value: _notify, onChanged: (v) => setState(() => _notify = v)),
         ListTile(leading: Icon(Icons.info), title: Text('Kuhusu App'), subtitle: Text('SilentWatch v1.0 - Made by Gallant')),
+        SizedBox(height: 20),
+        ElevatedButton(
+          style: ElevatedButton.styleFrom(backgroundColor: Colors.red, padding: EdgeInsets.symmetric(vertical: 14)),
+          onPressed: () {
+            Navigator.pushReplacement(context, MaterialPageRoute(builder: (context) => LoginScreen()));
+          },
+          child: Text('TOKA / LOGOUT', style: TextStyle(fontWeight: FontWeight.bold, color: Colors.white)),
+        ),
       ],
     );
   }
