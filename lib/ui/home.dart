@@ -9,22 +9,60 @@ class HomeScreen extends StatefulWidget {
 
 class _HomeScreenState extends State<HomeScreen> {
   int _index = 0;
+  bool _sosActive = false;
 
   final List<String> _titles = ['Home', 'Alerts', 'Map', 'Settings'];
+
+  Widget _buildHome() {
+    return Padding(
+      padding: EdgeInsets.all(16),
+      child: Column(
+        children: [
+          Container(
+            width: double.infinity,
+            padding: EdgeInsets.all(20),
+            decoration: BoxDecoration(
+              color: Colors.grey[900],
+              borderRadius: BorderRadius.circular(16),
+            ),
+            child: Column(
+              children: [
+                Icon(Icons.shield, size: 50, color: Colors.green),
+                SizedBox(height: 10),
+                Text('System Active', style: TextStyle(fontSize: 22, fontWeight: FontWeight.bold)),
+                Text('SilentWatch inakulinda - Mwanza', style: TextStyle(color: Colors.grey)),
+              ],
+            ),
+          ),
+          SizedBox(height: 20),
+          Text('Hali ya Hatari?', style: TextStyle(fontSize: 18)),
+          SizedBox(height: 10),
+          ElevatedButton(
+            style: ElevatedButton.styleFrom(
+              backgroundColor: _sosActive ? Colors.grey : Colors.red,
+              padding: EdgeInsets.symmetric(horizontal: 50, vertical: 18),
+              shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(30)),
+            ),
+            onPressed: () {
+              setState(() => _sosActive = !_sosActive);
+              ScaffoldMessenger.of(context).showSnackBar(
+                SnackBar(content: Text(_sosActive ? 'SOS IMETUMWA! Tusaidie!' : 'SOS Imezimwa')),
+              );
+            },
+            child: Text(_sosActive ? 'SOS IMETUMWA' : 'BON YEZA SOS', style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold, color: Colors.white)),
+          ),
+          SizedBox(height: 20),
+          Text(_sosActive ? 'Msaada unakuja...' : 'Uko salama. Bonyeza SOS ukiwa hatarini.', style: TextStyle(color: Colors.grey)),
+        ],
+      ),
+    );
+  }
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(
-        title: Text('SilentWatch - ${_titles[_index]}'),
-        backgroundColor: Colors.black,
-      ),
-      body: Center(
-        child: Text(
-          'Uko kwenye ${_titles[_index]}',
-          style: TextStyle(fontSize: 22),
-        ),
-      ),
+      appBar: AppBar(title: Text('SilentWatch - ${_titles[_index]}'), backgroundColor: Colors.black),
+      body: _index == 0 ? _buildHome() : Center(child: Text('Uko kwenye ${_titles[_index]}', style: TextStyle(fontSize: 22))),
       bottomNavigationBar: BottomNavigationBar(
         currentIndex: _index,
         type: BottomNavigationBarType.fixed,
