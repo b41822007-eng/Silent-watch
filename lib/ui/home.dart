@@ -58,11 +58,22 @@ class _HomeScreenState extends State<HomeScreen> {
     );
   }
 
+  Widget _buildAlerts() {
+    return ListView(
+      padding: EdgeInsets.all(16),
+      children: [
+        ListTile(leading: Icon(Icons.warning, color: Colors.orange), title: Text('Mwanza - Nyakato'), subtitle: Text('Wizi uliripotiwa - Dakika 5 zilizopita')),
+        ListTile(leading: Icon(Icons.local_hospital, color: Colors.red), title: Text('Mwanza - Pasiansi'), subtitle: Text('Ajali - Msaada unahitajika')),
+        ListTile(leading: Icon(Icons.check_circle, color: Colors.green), title: Text('Mwanza - Ilemela'), subtitle: Text('Eneo salama - Hakuna tatizo')),
+      ],
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(title: Text('SilentWatch - ${_titles[_index]}'), backgroundColor: Colors.black),
-      body: _index == 0 ? _buildHome() : Center(child: Text('Uko kwenye ${_titles[_index]}', style: TextStyle(fontSize: 22))),
+      body: _index == 0 ? _buildHome() : _index == 1 ? _buildAlerts() : Center(child: Text('Uko kwenye ${_titles[_index]}', style: TextStyle(fontSize: 22))),
       bottomNavigationBar: BottomNavigationBar(
         currentIndex: _index,
         type: BottomNavigationBarType.fixed,
