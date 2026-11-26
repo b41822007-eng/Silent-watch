@@ -11,6 +11,11 @@ jobs:
         with:
           flutter-version: '3.22.0'
       - run: flutter pub get
+      - name: Fix Android Gradle
+        run: |
+          rm -rf android
+          flutter create . --project-name silentwatch --org com.gallant.silentwatch
+          flutter pub get
       - run: flutter build apk --release
       - uses: actions/upload-artifact@v4
         with:
