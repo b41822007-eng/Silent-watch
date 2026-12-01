@@ -1,7 +1,7 @@
 // JICHO - Macho ya SilentWatch
 // Kazi: Kuona, kutambua mtu, kutuma taarifa kwa Bosi
 
-import '../bosi/event_bus.dart';
+import 'bosi/event_bus.dart';
 
 class Jicho {
   bool _kameraInafanyaKazi = false;
